@@ -720,3 +720,300 @@ body{padding-top:var(--site-nav-height,68px)}
 .room-price{display:block;margin:10px 0 14px}
 .service-price{font-size:.9rem;margin:8px 0 0}
 @media(max-width:767px){.food-card>img{height:200px}.food-card-body{padding:17px}.food-card p{min-height:0}.menu-category{padding:18px!important}}
+
+/* Page Bien-être : grille cohérente et affichage mobile corrigé */
+.wellness-page .row{align-items:stretch}
+.wellness-page .row.align-items-center{align-items:center!important}
+.wellness-page .split-image{height:100%;min-height:410px;max-height:500px;object-fit:cover}
+.wellness-page .service-item{display:flex;flex-direction:column;justify-content:center;min-height:155px;padding:25px 28px}
+.wellness-page .service-item h3{margin-bottom:8px}
+.wellness-page .service-item .section-intro{margin-bottom:8px}
+.wellness-page .service-price{margin:2px 0 0;font-size:.95rem;color:var(--brown-dark)}
+.wellness-gallery-heading{max-width:1240px;margin:56px auto 22px;padding:0 12px}
+.wellness-gallery-heading .section-title{margin-bottom:10px}
+.wellness-page .wellness-gallery-heading+.row{row-gap:22px!important}
+.wellness-page .space-detail{height:100%;background:var(--cream);overflow:hidden;border-radius:18px}
+.wellness-page .space-detail img{display:block;width:100%;height:245px;object-fit:cover;border-radius:0}
+.wellness-page .space-detail>div{padding:20px 22px 22px}
+.wellness-page .space-detail h3{font-size:1.2rem;line-height:1.3;color:var(--brown-dark);margin:0 0 8px}
+.wellness-page .space-detail p{font-size:.9rem;line-height:1.65;color:var(--muted);margin:0}
+@media(max-width:767px){
+ .wellness-page{padding-top:34px;padding-bottom:44px}
+ .wellness-page .row.align-items-center{row-gap:22px!important}
+ .wellness-page .split-image{height:245px;min-height:0;max-height:none}
+ .wellness-page .row.align-items-center .section-title{font-size:1.9rem!important;margin-bottom:12px!important}
+ .wellness-page .row.align-items-center .section-intro{font-size:.9rem!important;line-height:1.65!important;margin-bottom:12px}
+ .wellness-page .row.align-items-center .btn{width:100%;justify-content:center;margin-top:6px!important}
+ .wellness-page .row.g-4.mt-5{margin-top:14px!important;row-gap:12px!important}
+ .wellness-page .service-item{min-height:0;padding:20px}
+ .wellness-gallery-heading{margin:38px auto 16px;padding:0}
+ .wellness-gallery-heading .section-title{font-size:1.8rem!important}
+ .wellness-page .wellness-gallery-heading+.row{margin-top:0!important;row-gap:14px!important}
+ .wellness-page .space-detail img{height:190px}
+ .wellness-page .space-detail>div{padding:16px}
+}
+
+/* Cartes premium — page Bien-être & détente */
+.wellness-page .service-item{
+  position:relative;isolation:isolate;min-height:190px;padding:30px 30px 28px;
+  background:#f5f0e9;border:1px solid rgba(138,98,69,.09);
+  border-radius:20px;box-shadow:0 8px 26px rgba(57,41,31,.055);
+  transition:transform .28s ease,box-shadow .28s ease,background .28s ease;
+}
+.wellness-page .service-item:before{
+  content:"";position:absolute;left:0;top:24px;bottom:24px;width:4px;
+  border-radius:0 5px 5px 0;background:var(--brown);opacity:.8;
+}
+.wellness-page .service-item:hover{transform:translateY(-5px);background:#fff;box-shadow:0 18px 38px rgba(57,41,31,.11)}
+.wellness-page .service-item h3{font-size:1.45rem;letter-spacing:-.035em;margin:0 0 12px;padding-left:4px}
+.wellness-page .service-item .section-intro{font-size:.94rem;line-height:1.7;margin:0 0 16px;padding-left:4px}
+.wellness-page .service-item .service-price{align-self:flex-start;margin:0 0 0 4px;padding:8px 13px;background:#fff;border-radius:999px;font-size:.9rem;letter-spacing:.01em}
+.wellness-page .space-detail{border-radius:20px;background:#fff;box-shadow:0 8px 28px rgba(57,41,31,.07);transition:transform .28s ease,box-shadow .28s ease}
+.wellness-page .space-detail:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(57,41,31,.13)}
+.wellness-page .space-detail img{height:250px;transition:transform .55s ease}
+.wellness-page .space-detail:hover img{transform:scale(1.045)}
+.wellness-page .space-detail>div{min-height:118px;padding:21px 22px 23px}
+.wellness-page .space-detail h3{font-size:1.22rem;margin-bottom:9px}
+.wellness-page .space-detail p{font-size:.9rem;line-height:1.65}
+@media(max-width:767px){
+ .wellness-page .service-item{min-height:0;padding:23px 22px 22px}
+ .wellness-page .service-item:before{top:18px;bottom:18px}
+ .wellness-page .service-item h3{font-size:1.3rem}
+ .wellness-page .space-detail img{height:210px}
+ .wellness-page .space-detail>div{min-height:0;padding:18px}
+}
+
+/* Harmonisation des cartes sur toutes les pages intérieures */
+.service-item:not(.wellness-page .service-item){
+ position:relative;height:100%;padding:29px 28px;background:#f5f0e9;
+ border:1px solid rgba(138,98,69,.09);border-radius:20px;
+ box-shadow:0 8px 26px rgba(57,41,31,.055);
+ transition:transform .28s ease,box-shadow .28s ease,background .28s ease;
+}
+.service-item:not(.wellness-page .service-item):hover{transform:translateY(-5px);background:#fff;box-shadow:0 18px 38px rgba(57,41,31,.11)}
+.service-item .number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 0 18px!important;border-radius:50%;background:#fff;color:var(--brown-dark);font-size:.72rem;font-weight:800}
+.service-item h3{font-size:1.4rem;line-height:1.25;letter-spacing:-.03em;margin:0 0 10px}
+.service-item p{font-size:.92rem;line-height:1.7;color:var(--muted)}
+.service-item .service-price{display:inline-flex;align-self:flex-start;margin:14px 0 0;padding:8px 13px;background:#fff;border-radius:999px;font-size:.9rem;color:var(--brown-dark)}
+.room-listing,.food-card,.menu-category,.space-detail{
+ border:1px solid rgba(138,98,69,.08)!important;border-radius:20px!important;
+ box-shadow:0 8px 28px rgba(57,41,31,.065);transition:transform .28s ease,box-shadow .28s ease,background .28s ease;
+}
+.room-listing:hover,.food-card:hover,.space-detail:hover,.menu-category:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(57,41,31,.12)}
+.room-listing{display:flex;flex-direction:column;background:#fff!important}
+.room-listing-image{height:245px;overflow:hidden}
+.room-listing-image img{transition:transform .55s ease}
+.room-listing:hover .room-listing-image img{transform:scale(1.045)}
+.room-listing-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:22px 22px 24px}
+.room-number{font-size:.66rem;letter-spacing:.12em;font-weight:800;color:var(--brown);margin-bottom:7px}
+.room-listing-content h3{font-size:1.28rem!important;line-height:1.3;margin:0 0 9px}
+.room-listing-content p{flex:1;margin-bottom:14px}
+.room-listing-content .room-price{margin:0 0 15px;color:var(--brown-dark);font-weight:800}
+.room-listing-content .btn{margin-top:auto;width:100%;text-align:center}
+.food-card{border:0!important}
+.food-card>img{height:235px;transition:transform .55s ease}
+.food-card:hover>img{transform:scale(1.045)}
+.food-card-body{padding:22px 22px 24px}
+.food-card h3{font-size:1.28rem;line-height:1.3}
+.food-card p{min-height:54px}
+.food-price{display:inline-flex;padding:8px 13px;background:var(--cream);border-radius:999px;margin:8px 0 0}
+.menu-category{background:#fff!important;padding:24px!important}
+.menu-category h3{font-size:1.28rem!important;margin:0 0 12px}
+.menu-category li{padding:12px 0;border-bottom:1px solid rgba(138,98,69,.12)!important}
+.menu-category li strong{font-weight:800}
+.space-detail{background:#fff!important}
+.space-detail img{height:235px;transition:transform .55s ease}
+.space-detail:hover img{transform:scale(1.045)}
+.space-detail>div{padding:20px 22px 23px}
+.space-detail h3{font-size:1.2rem!important;line-height:1.35;margin:0 0 9px}
+.space-detail p{margin:0}
+.accordion:not(.faq-accordion) .accordion-item{background:#f7f3ee;border:1px solid rgba(138,98,69,.08);border-radius:16px!important;box-shadow:0 5px 18px rgba(57,41,31,.04);margin-bottom:12px;transition:box-shadow .2s ease}
+.accordion:not(.faq-accordion) .accordion-item:has(.accordion-button:not(.collapsed)){background:#fff;box-shadow:0 10px 26px rgba(57,41,31,.08)}
+.accordion:not(.faq-accordion) .accordion-button{font-size:.98rem;padding:20px 22px}
+.accordion:not(.faq-accordion) .accordion-body{font-size:.92rem;line-height:1.75}
+.event-gallery-heading{max-width:1240px;margin:56px auto 22px;padding:0 12px}
+.event-gallery-heading .section-title{margin-bottom:10px}
+@media(max-width:767px){
+ .service-item:not(.wellness-page .service-item){padding:22px 20px;border-radius:17px}
+ .service-item h3{font-size:1.28rem}
+ .room-listing-image{height:215px}
+ .room-listing-content{padding:18px}
+ .food-card>img,.space-detail img{height:205px}
+ .food-card-body,.menu-category{padding:18px!important}
+ .event-gallery-heading{margin:38px auto 16px;padding:0}
+ .event-gallery-heading .section-title{font-size:1.8rem!important}
+}
+
+/* Actions sur les cartes de plats */
+.food-card-body{display:flex;flex-direction:column;align-items:flex-start;height:calc(100% - 235px)}
+.food-card .food-order-btn{width:100%;margin-top:18px;padding:12px 18px;font-size:.88rem;font-weight:700;text-align:center;border-radius:999px}
+.food-card .food-order-btn:hover{background:var(--brown-dark);border-color:var(--brown-dark);transform:translateY(-2px)}
+@media(max-width:767px){.food-card-body{height:auto}.food-card .food-order-btn{margin-top:14px}}
+
+/* Prix en pastille sur les cartes de nourriture */
+.food-card-body{display:flex;flex-direction:column;align-items:flex-start}
+.food-card .food-price{display:inline-flex;align-items:center;justify-content:center;margin:12px 0 0;padding:10px 17px;min-height:42px;background:#8a6245;color:#fff;border-radius:999px;font-size:.95rem;font-weight:800;letter-spacing:.01em;box-shadow:0 5px 14px rgba(57,41,31,.12)}
+.food-card .food-order-btn{display:none!important}
+
+/* Échelle compacte des pages intérieures — alignée sur l'accueil */
+.page-hero{padding:58px 0 48px!important}
+.page-hero:after{width:250px;height:250px;right:-90px;top:-125px}
+.page-hero h1{font-size:clamp(2.15rem,4.2vw,3.35rem)!important;line-height:1.08!important;max-width:760px}
+.page-hero .section-intro{font-size:.88rem!important;line-height:1.65!important;max-width:590px;margin-top:12px!important}
+.section-pad{padding:48px 0!important}
+.section-title{font-size:clamp(1.65rem,3.1vw,2.45rem)!important;line-height:1.18!important;letter-spacing:-.035em!important;margin-bottom:12px}
+.section-intro,.section-pad p{font-size:.86rem!important;line-height:1.65!important}
+.section-intro-block{margin-bottom:20px}
+.site-nav,.navbar:not(.site-nav){padding:9px 0!important}
+.brand-lockup,.navbar:not(.site-nav) .navbar-brand{font-size:1.25rem!important}
+.nav-link,.navbar:not(.site-nav) .nav-link{font-size:.65rem!important;padding:9px 7px!important}
+.nav-cta{padding:9px 14px!important}
+.btn{font-size:.68rem!important;padding:11px 17px!important;letter-spacing:.045em}
+.split-image{height:370px!important}
+.service-item:not(.wellness-page .service-item){padding:22px 22px!important}
+.service-item h3{font-size:1.16rem!important;line-height:1.25!important}
+.service-item p{font-size:.82rem!important;line-height:1.6!important}
+.service-item .number{width:29px;height:29px;font-size:.65rem;margin-bottom:12px!important}
+.service-item .service-price{font-size:.78rem!important;padding:7px 11px!important}
+.room-listing-image{height:205px!important}
+.room-listing-content{padding:17px!important}
+.room-listing-content h3,.food-card h3,.space-detail h3,.menu-category h3{font-size:1.08rem!important;line-height:1.28!important}
+.room-listing-content p,.food-card p,.space-detail p{font-size:.81rem!important;line-height:1.6!important}
+.room-price,.food-price{font-size:.8rem!important}
+.food-card>img{height:195px!important}
+.food-card-body{padding:17px!important}
+.food-card .food-price{min-height:34px;padding:7px 13px!important;font-size:.8rem!important}
+.food-category{font-size:.58rem!important}
+.menu-category{padding:18px!important}
+.menu-category li{font-size:.82rem!important;padding:9px 0!important}
+.space-detail img{height:195px!important}
+.space-detail>div{padding:16px 17px 18px!important}
+.accordion:not(.faq-accordion) .accordion-button{font-size:.85rem!important;padding:15px 17px!important}
+.accordion:not(.faq-accordion) .accordion-body{font-size:.82rem!important;padding:12px 17px 16px!important}
+.legal-content{font-size:.85rem!important}
+.legal-content h2{font-size:1.12rem!important;margin:22px 0 8px!important}
+footer:not(.site-footer){padding:46px 0 18px!important}
+footer:not(.site-footer) .brand{font-size:1.55rem!important}
+footer:not(.site-footer) h4{font-size:.66rem!important;margin-bottom:13px!important}
+footer:not(.site-footer) p,footer:not(.site-footer) a:not(.btn){font-size:.78rem!important;line-height:1.65!important}
+footer:not(.site-footer) .footer-bottom{font-size:.68rem!important}
+.cookie-banner{padding:17px!important;max-width:560px}
+.cookie-banner strong{font-size:.95rem!important}
+.cookie-banner p{font-size:.75rem!important;line-height:1.55!important}
+.cookie-banner .btn{font-size:.62rem!important;padding:9px 13px!important}
+@media(max-width:991px){
+ .page-hero{padding:48px 0 40px!important}
+ .page-hero h1{font-size:clamp(2rem,5vw,2.8rem)!important}
+ .split-image{height:310px!important}
+}
+@media(max-width:767px){
+ body{font-size:14px!important}
+ .page-hero{padding:38px 0 34px!important}
+ .page-hero h1{font-size:1.85rem!important;line-height:1.14!important}
+ .page-hero .section-intro{font-size:.8rem!important;line-height:1.55!important;margin-top:9px!important}
+ .section-pad{padding:34px 0!important}
+ .section-title{font-size:1.48rem!important;line-height:1.2!important;margin-bottom:9px!important}
+ .section-intro,.section-pad p{font-size:.8rem!important;line-height:1.58!important}
+ .section-intro-block{margin-bottom:15px}
+ .split-image{height:235px!important;min-height:0!important}
+ .service-item:not(.wellness-page .service-item){padding:18px!important;border-radius:16px!important}
+ .service-item h3{font-size:1.05rem!important}
+ .service-item p{font-size:.78rem!important}
+ .service-item .number{width:26px;height:26px;margin-bottom:9px!important}
+ .room-listing-image{height:175px!important}
+ .room-listing-content{padding:14px!important}
+ .room-listing-content h3,.food-card h3,.space-detail h3,.menu-category h3{font-size:1rem!important}
+ .room-listing-content p,.food-card p,.space-detail p{font-size:.77rem!important}
+ .room-listing-content .btn{font-size:.61rem!important;padding:9px 11px!important}
+ .food-card>img,.space-detail img{height:165px!important}
+ .food-card-body,.space-detail>div,.menu-category{padding:14px!important}
+ .food-card .food-price{font-size:.76rem!important;min-height:31px;padding:6px 11px!important}
+ .menu-category li{font-size:.77rem!important;padding:8px 0!important}
+ .accordion:not(.faq-accordion) .accordion-button{font-size:.79rem!important;padding:13px 14px!important}
+ .accordion:not(.faq-accordion) .accordion-body{font-size:.77rem!important;padding:10px 14px 13px!important}
+ footer:not(.site-footer){padding:36px 0 16px!important}
+ footer:not(.site-footer) .brand{font-size:1.4rem!important}
+ footer:not(.site-footer) h4{font-size:.62rem!important}
+ footer:not(.site-footer) p,footer:not(.site-footer) a:not(.btn){font-size:.73rem!important}
+ .wellness-page .service-item{padding:18px!important;min-height:0!important}
+ .wellness-page .service-item h3{font-size:1.05rem!important}
+ .wellness-page .service-item .section-intro{font-size:.78rem!important;margin-bottom:10px!important}
+ .wellness-page .service-price{font-size:.76rem!important}
+ .wellness-page .space-detail img{height:165px!important}
+ .wellness-page .space-detail>div{padding:14px!important;min-height:0!important}
+ .wellness-gallery-heading,.event-gallery-heading{margin:28px auto 14px!important}
+ .wellness-gallery-heading .section-title,.event-gallery-heading .section-title{font-size:1.48rem!important}
+}
+
+/* Fenêtres modales et dialogues — même échelle compacte sur toutes les pages */
+.modal .modal-dialog{max-width:560px;margin:1.25rem auto}
+.modal .modal-content,[role="dialog"]:not(.cookie-banner){border:0;border-radius:18px;box-shadow:0 20px 60px rgba(41,35,31,.18);overflow:hidden}
+.modal .modal-header,.modal .modal-footer{padding:14px 18px;border-color:rgba(138,98,69,.12)}
+.modal .modal-title,[role="dialog"]:not(.cookie-banner) h1,[role="dialog"]:not(.cookie-banner) h2,[role="dialog"]:not(.cookie-banner) h3{font-size:1.15rem;line-height:1.25;font-weight:700;color:var(--ink)}
+.modal .modal-body,[role="dialog"]:not(.cookie-banner){font-size:.84rem;line-height:1.6}
+.modal .modal-body p,[role="dialog"]:not(.cookie-banner) p{font-size:.82rem;line-height:1.6}
+.modal .form-label,.modal label{font-size:.76rem;font-weight:600}
+.modal .form-control,.modal .form-select,.modal textarea{font-size:.82rem;padding:10px 12px;border-radius:12px}
+.modal .btn-close{transform:scale(.85)}
+.modal .modal-footer .btn{font-size:.68rem;padding:10px 15px}
+.cookie-banner{border-radius:16px!important;box-shadow:0 14px 42px rgba(41,35,31,.16)!important}
+.cookie-banner button,.cookie-banner .btn{border-radius:999px!important}
+@media(max-width:767px){
+ .modal .modal-dialog{width:calc(100% - 24px);max-width:none;margin:12px auto}
+ .modal .modal-content,[role="dialog"]:not(.cookie-banner){border-radius:15px}
+ .modal .modal-header,.modal .modal-footer{padding:12px 14px}
+ .modal .modal-title,[role="dialog"]:not(.cookie-banner) h1,[role="dialog"]:not(.cookie-banner) h2,[role="dialog"]:not(.cookie-banner) h3{font-size:1rem}
+ .modal .modal-body,[role="dialog"]:not(.cookie-banner),.modal .modal-body p,[role="dialog"]:not(.cookie-banner) p{font-size:.77rem;line-height:1.55}
+ .modal .form-control,.modal .form-select,.modal textarea{font-size:.78rem;padding:9px 11px}
+ .modal .modal-footer{gap:8px;flex-wrap:wrap}
+ .modal .modal-footer .btn{font-size:.64rem;padding:9px 12px}
+ .cookie-banner{width:calc(100% - 24px);max-width:440px!important;padding:14px!important}
+}
+
+/* Harmonisation réelle des pages internes avec l'échelle de l'accueil */
+body:has(.page-hero) .site-nav{padding:5px 0!important;min-height:50px!important}
+body:has(.page-hero) .site-nav .container{max-width:920px!important}
+body:has(.page-hero) .site-nav .navbar-brand.brand-lockup{font-size:1rem!important;line-height:1.1!important;letter-spacing:-.035em!important}
+body:has(.page-hero) .site-nav .nav-link{font-size:.56rem!important;letter-spacing:.07em!important;padding:8px 6px!important}
+body:has(.page-hero) .site-nav .nav-cta{font-size:.56rem!important;padding:8px 14px!important}
+body:has(.page-hero) .page-hero{padding:32px 0 30px!important}
+body:has(.page-hero) .page-hero h1{font-size:clamp(2rem,3.2vw,2.55rem)!important;line-height:1.12!important;letter-spacing:-.045em!important;max-width:720px!important}
+body:has(.page-hero) .page-hero .section-intro{font-size:.78rem!important;line-height:1.55!important;max-width:520px!important;margin-top:9px!important}
+body:has(.page-hero) .page-hero .eyebrow{display:none!important}
+body:has(.page-hero) .section-pad{padding:38px 0!important}
+body:has(.page-hero) .section-pad .section-title{font-size:clamp(1.55rem,2.7vw,2.15rem)!important;line-height:1.16!important;letter-spacing:-.04em!important;margin-bottom:10px!important}
+body:has(.page-hero) .section-pad .section-intro,
+body:has(.page-hero) .section-pad p{font-size:.78rem!important;line-height:1.58!important}
+body:has(.page-hero) .section-pad .eyebrow{display:none!important}
+body:has(.page-hero) .section-pad .btn{font-size:.58rem!important;padding:9px 14px!important}
+body:has(.page-hero) .split-image{height:300px!important}
+body:has(.page-hero) .food-card h3,
+body:has(.page-hero) .room-listing-content h3,
+body:has(.page-hero) .space-detail h3,
+body:has(.page-hero) .menu-category h3{font-size:1rem!important}
+body:has(.page-hero) .food-card p,
+body:has(.page-hero) .room-listing-content p,
+body:has(.page-hero) .space-detail p{font-size:.74rem!important;line-height:1.55!important}
+body:has(.page-hero) footer .container{max-width:920px!important}
+body:has(.page-hero) footer p,body:has(.page-hero) footer a{font-size:.72rem!important}
+@media(max-width:1199px){
+ body:has(.page-hero) .site-nav .container{max-width:960px!important}
+ body:has(.page-hero) .site-nav .nav-link{font-size:.54rem!important;padding:8px 5px!important}
+}
+@media(max-width:767px){
+ body:has(.page-hero) .site-nav{padding:5px 0!important;min-height:54px!important}
+ body:has(.page-hero) .site-nav .container{max-width:none!important;width:calc(100% - 32px)!important}
+ body:has(.page-hero) .site-nav .navbar-brand.brand-lockup{font-size:1rem!important}
+ body:has(.page-hero) .site-nav .navbar-collapse{padding:8px 0 12px}
+ body:has(.page-hero) .site-nav .nav-link{font-size:.68rem!important;padding:9px 4px!important}
+ body:has(.page-hero) .site-nav .nav-cta{font-size:.64rem!important;padding:9px 14px!important}
+ body:has(.page-hero) .page-hero{padding:28px 0 25px!important}
+ body:has(.page-hero) .page-hero h1{font-size:1.75rem!important;line-height:1.14!important}
+ body:has(.page-hero) .page-hero .section-intro{font-size:.75rem!important;line-height:1.52!important}
+ body:has(.page-hero) .section-pad{padding:28px 0!important}
+ body:has(.page-hero) .section-pad .section-title{font-size:1.4rem!important;line-height:1.18!important}
+ body:has(.page-hero) .section-pad .section-intro,
+ body:has(.page-hero) .section-pad p{font-size:.75rem!important;line-height:1.55!important}
+ body:has(.page-hero) .split-image{height:220px!important}
+ body:has(.page-hero) footer .container{max-width:none!important}
+}
